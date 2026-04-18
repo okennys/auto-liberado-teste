@@ -41,7 +41,7 @@ import {
   ChevronLeft,
   Plus
 } from 'lucide-react';
-import { useState, useEffect, MouseEvent, FormEvent } from 'react';
+import { useState, useEffect } from 'react';
 
 // --- Data ---
 
@@ -149,24 +149,8 @@ const Counter = ({ value, decimals = 0, suffix = "" }: { value: number; decimals
   return <span>{displayValue}{suffix}</span>;
 };
 
-const WHATSAPP_LINK = "https://wa.me/5511961759438";
+const WHATSAPP_LINK = `https://wa.me/5511961759438?text=${encodeURIComponent("Olá vim através do evento do Tcar, quero agendar meu teste no Liberado gratuito.")}`;
 const API_DOCS_LINK = "https://api.liberadoapp.com/docs";
-
-const handleRDTrigger = (e?: MouseEvent | FormEvent) => {
-  if (e) {
-    e.preventDefault();
-    e.stopPropagation();
-  }
-  
-  // Seletores para o botão do RD Station
-  const rdButton = document.querySelector('.rdstation-popup-js-floating-button, .bricks--floating--button, [id^="rd-button-"], .rd-popup-button') as HTMLElement;
-  
-  if (rdButton) {
-    rdButton.click();
-  } else {
-    window.open(WHATSAPP_LINK, '_blank');
-  }
-};
 
 const Navbar = ({ onNavigate, currentPage }: { onNavigate: (p: 'home' | 'about') => void, currentPage: 'home' | 'about' }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -220,8 +204,9 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (p: 'home' | 'about')
 
           <div className="flex items-center gap-4">
             <a 
-              href="#"
-              onClick={handleRDTrigger}
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noreferrer"
               className="hidden sm:block bg-brand-cta text-brand-deep px-6 py-3 rounded-full text-sm font-bold hover:bg-brand-cta-hover transition-all shadow-lg shadow-brand-cta/10"
             >
               Falar no WhatsApp
@@ -268,12 +253,11 @@ const Navbar = ({ onNavigate, currentPage }: { onNavigate: (p: 'home' | 'about')
                 </a>
               ))}
               <a 
-                href="#"
-                onClick={(e) => {
-                  setIsMobileMenuOpen(false);
-                  handleRDTrigger(e);
-                }}
-                className="bg-brand-cta text-brand-deep w-full py-4 rounded-xl font-bold text-center mt-2"
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="bg-brand-cta text-brand-deep w-full py-4 rounded-xl font-bold text-center mt-2 inline-block"
               >
                 Falar no WhatsApp
               </a>
@@ -798,8 +782,9 @@ const AboutPage = () => {
           <div className="absolute top-0 right-0 w-32 h-32 bg-brand-electric/20 rounded-full -mr-16 -mt-16" />
           <h2 className="text-3xl font-bold mb-6 relative z-10">Quer saber mais como podemos ajudar sua empresa?</h2>
           <a 
-            href="#"
-            onClick={handleRDTrigger}
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noreferrer"
             className="bg-brand-cta text-brand-deep px-10 py-4 rounded-full font-bold hover:bg-brand-cta-hover transition-all shadow-xl relative z-10 inline-block"
           >
             Falar com um especialista
@@ -853,8 +838,9 @@ export default function App() {
             </ul>
             <div className="flex flex-col sm:flex-row gap-4">
               <a 
-                href="#"
-                onClick={handleRDTrigger}
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noreferrer"
                 className="bg-brand-cta text-brand-deep px-10 py-4 rounded-full font-bold hover:bg-brand-cta-hover transition-all shadow-xl shadow-brand-cta/20 flex items-center justify-center gap-2 group"
               >
                 Falar com especialista no WhatsApp
@@ -1044,11 +1030,12 @@ export default function App() {
                 </ul>
 
                 <a 
-                  href="#"
-                  onClick={handleRDTrigger}
-                  className={`w-full py-4 rounded-full font-bold text-sm text-center transition-all ${plan.recommended ? 'bg-[#ffe200] text-brand-deep shadow-lg shadow-[#ffe200]/20' : 'border border-brand-electric text-brand-electric hover:bg-brand-electric/5'}`}
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`w-full py-3.5 rounded-xl font-bold text-xs flex items-center justify-center text-center transition-all ${plan.recommended ? 'bg-[#ffe200] text-brand-deep shadow-lg shadow-[#ffe200]/20' : 'border border-brand-electric text-brand-electric hover:bg-brand-electric/5'}`}
                 >
-                  Falar com especialista no WhatsApp
+                  Falar no WhatsApp
                 </a>
               </div>
             ))}
@@ -1147,8 +1134,9 @@ export default function App() {
           <div className="mt-20 text-center">
             <p className="text-slate-500 text-sm mb-8 italic">O Liberado App emite certidões oficiais e dossiês completos em segundos.</p>
             <a 
-              href="#"
-              onClick={handleRDTrigger}
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-2 bg-brand-electric text-white px-10 py-4 rounded-full font-bold hover:bg-brand-deep transition-all shadow-lg"
             >
               Falar com especialista no WhatsApp <ArrowRight size={18} />
@@ -1214,8 +1202,9 @@ export default function App() {
           </div>
           <div className="mt-12 text-center">
             <a 
-              href="#"
-              onClick={handleRDTrigger}
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noreferrer"
               className="inline-block bg-brand-deep text-white px-10 py-4 rounded-full font-bold hover:bg-brand-electric transition-all shadow-xl shadow-brand-deep/20"
             >
               Falar com especialista agora
@@ -1283,8 +1272,9 @@ export default function App() {
             </p>
             <div className="flex justify-center">
               <a 
-                href="#"
-                onClick={handleRDTrigger}
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noreferrer"
                 className="bg-brand-cta text-brand-deep px-12 py-5 rounded-full font-bold text-lg hover:bg-brand-cta-hover transition-all shadow-xl flex items-center gap-3"
               >
                 Falar com especialista no WhatsApp <ArrowRight size={20} />
@@ -1342,7 +1332,7 @@ export default function App() {
               <ul className="space-y-4 text-sm text-slate-500">
                 <li><button onClick={() => setPage('about')} className="hover:text-brand-electric">Sobre nós</button></li>
                 <li><a href="#" className="hover:text-brand-electric">Carreiras</a></li>
-                <li><a href="#" onClick={handleRDTrigger} className="hover:text-brand-electric">Contato</a></li>
+                <li><a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="hover:text-brand-electric">Contato</a></li>
                 <li><a href="#" className="hover:text-brand-electric">Blog</a></li>
               </ul>
             </div>
